@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DiokoFood — App Mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --dk:#0D2B1A;--fo:#1A4731;--mi:#2E7D52;--fr:#48B97A;--mn:#A8DBBE;
+  --go:#F5A623;--su:#FFC85C;--bg:#F7FDF4;--wh:#FFFFFF;--gr:#6B7280;
+  --li:#E8F5ED;--re:#E05252;--or:#F97316;--pu:#7C3AED;--bl:#2563EB;
+  --cs:0 4px 20px rgba(0,0,0,.09);
+}
+body{font-family:'Nunito',sans-serif;background:linear-gradient(135deg,#061208 0%,#0a1a10 50%,#071510 100%);display:flex;align-items:center;justify-content:center;min-height:100vh;overflow:hidden}
+.scene{display:flex;align-items:center;justify-content:center;gap:28px;padding:20px;width:100vw;height:100vh}
+
+/* PANELS */
+.panel{width:238px;flex-shrink:0;display:flex;flex-direction:column;gap:11px;max-height:820px;overflow:hidden}
+.pcard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:15px}
+.ptitle{font-size:10px;color:var(--mn);font-weight:800;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:10px}
+.pstat{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.pstat:last-child{border-bottom:none}
+.ps-l{font-size:11px;color:rgba(255,255,255,.5)}.ps-v{font-size:11px;font-weight:800;color:#fff}
+.ps-v.g{color:var(--fr)}.ps-v.o{color:var(--go)}
+.flow{display:flex;flex-direction:column;gap:8px}
+.fstep{display:flex;align-items:flex-start;gap:9px}
+.fnum{width:26px;height:26px;border-radius:50%;background:var(--go);color:var(--dk);font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.ftxt{font-size:11px;color:rgba(255,255,255,.72);line-height:1.4}
+.ftxt strong{color:#fff}
+.pgold{background:var(--go);border-radius:50px;padding:7px 14px;text-align:center;font-size:11px;font-weight:900;color:var(--dk);margin-top:8px}
+.nav-list{display:flex;flex-direction:column;gap:5px}
+.nsbtn{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:12px;cursor:pointer;transition:background .2s;border:none;background:rgba(255,255,255,.05);width:100%;font-family:'Nunito',sans-serif}
+.nsbtn:hover{background:rgba(255,255,255,.12)}
+.ns-num{width:22px;height:22px;border-radius:50%;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ns-lbl{font-size:11px;color:rgba(255,255,255,.8);font-weight:600}
+.tip-box{background:rgba(72,185,122,.08);border:1px solid rgba(72,185,122,.18);border-radius:14px;padding:12px;margin-top:0}
+.tip-t{font-size:10px;color:var(--fr);font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:7px}
+.tip-i{font-size:10.5px;color:rgba(255,255,255,.65);line-height:1.6}
+
+/* PHONE */
+.phone-shell{width:375px;height:812px;background:linear-gradient(145deg,#1c1c1c,#111);border-radius:52px;padding:14px;
+  box-shadow:0 0 0 1px rgba(245,166,35,.28),0 0 0 2px rgba(0,0,0,.5),0 60px 120px rgba(0,0,0,.9),0 0 100px rgba(245,166,35,.1);
+  position:relative;flex-shrink:0}
+.notch{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:120px;height:30px;background:#111;border-radius:0 0 20px 20px;z-index:100;display:flex;align-items:center;justify-content:flex-end;padding-right:22px}
+.ncam{width:11px;height:11px;border-radius:50%;background:#1a1a1a;box-shadow:inset 0 0 0 2px #222,0 0 6px rgba(72,185,122,.25)}
+.phone-screen{width:100%;height:100%;border-radius:40px;overflow:hidden;background:var(--bg);position:relative}
+
+/* SCREENS */
+.screen{position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateX(28px);transition:opacity .3s ease,transform .3s ease;display:flex;flex-direction:column;overflow:hidden}
+.screen.active{opacity:1;pointer-events:all;transform:translateX(0)}
+.screen.exit{opacity:0;transform:translateX(-28px)}
+
+/* SHARED */
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:40px 20px 6px;font-size:11.5px;font-weight:800;flex-shrink:0}
+.sbar.lght{color:rgba(255,255,255,.85)}.sbar.drk{color:var(--dk)}
+.scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}.scroll::-webkit-scrollbar{display:none}
+.sec{font-size:12.5px;font-weight:900;color:var(--dk);margin:6px 0 9px;padding:0 14px}
+.chip-row{display:flex;gap:7px;overflow-x:auto;padding:0 14px;margin-bottom:12px}.chip-row::-webkit-scrollbar{display:none}
+.chip{padding:6px 14px;border-radius:50px;font-size:11px;font-weight:800;white-space:nowrap;cursor:pointer;border:none;font-family:'Nunito',sans-serif;transition:all .2s}
+.chip.on{background:var(--fr);color:#fff;box-shadow:0 4px 12px rgba(72,185,122,.35)}.chip.off{background:var(--li);color:var(--mi)}
+.hscroll{display:flex;gap:10px;overflow-x:auto;padding:0 14px 2px;margin-bottom:14px}.hscroll::-webkit-scrollbar{display:none}
+
+/* FOOD CARD */
+.fcard{width:152px;flex-shrink:0;background:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--cs);cursor:pointer;transition:transform .2s}
+.fcard:active{transform:scale(.97)}
+.fcard-img{height:90px;display:flex;align-items:center;justify-content:center;font-size:42px;position:relative}
+.pct{position:absolute;top:8px;left:8px;background:var(--re);color:#fff;font-size:9.5px;font-weight:900;padding:2px 8px;border-radius:50px}
+.timer{position:absolute;bottom:7px;right:7px;background:rgba(0,0,0,.5);color:#fff;font-size:9px;font-weight:700;padding:2px 7px;border-radius:50px}
+.fcard-body{padding:9px 10px 11px}
+.fc-name{font-size:12px;font-weight:900;color:var(--dk)}.fc-shop{font-size:10px;color:var(--gr);margin-bottom:4px}
+.fc-stars{font-size:9px;color:var(--go);margin-bottom:4px}
+.fc-row{display:flex;justify-content:space-between;align-items:flex-end}
+.fc-price{font-size:13px;font-weight:900;color:var(--fr)}.fc-old{font-size:9.5px;color:var(--gr);text-decoration:line-through}.fc-dist{font-size:9px;color:var(--gr)}
+
+/* LIST CARD */
+.lcard{background:#fff;border-radius:18px;padding:12px 14px;display:flex;align-items:center;gap:11px;margin:0 14px 9px;box-shadow:var(--cs);cursor:pointer;transition:transform .2s}
+.lcard:active{transform:scale(.98)}.lcard.ft{border:2px solid var(--fr)}
+.lc-ico{width:50px;height:50px;border-radius:15px;background:var(--li);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;position:relative}
+.lc-badge{position:absolute;top:-4px;right:-4px;width:16px;height:16px;background:var(--re);border-radius:50%;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:8px;color:#fff;font-weight:900}
+.lc-body{flex:1}.lc-name{font-size:12px;font-weight:900;color:var(--dk)}.lc-info{font-size:9.5px;color:var(--gr);margin-top:1px}
+.lc-tags{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+.lc-tag{background:var(--li);color:var(--mi);font-size:8.5px;font-weight:800;padding:2px 6px;border-radius:50px}
+.lc-right{text-align:right;flex-shrink:0}
+.lc-price{font-size:14px;font-weight:900;color:var(--fr)}.lc-old{font-size:9.5px;color:var(--gr);text-decoration:line-through}
+.tpill{display:inline-block;margin-top:4px;background:rgba(245,166,35,.15);color:var(--go);font-size:9.5px;font-weight:800;padding:2px 8px;border-radius:50px}
+
+/* BOTTOM NAV */
+.bnav{background:#fff;border-top:1px solid var(--li);display:flex;padding:6px 0 18px;flex-shrink:0}
+.bn{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:8.5px;font-weight:800;color:var(--gr);cursor:pointer;border:none;background:none;font-family:'Nunito',sans-serif;transition:color .2s;position:relative}
+.bn .ico{font-size:20px;transition:transform .2s}.bn.on{color:var(--fr)}.bn.on .ico{transform:scale(1.18)}
+.cart-wrap{flex:1;display:flex;flex-direction:column;align-items:center;background:none;border:none;cursor:pointer}
+.cart-orb{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--go),var(--su));color:var(--dk);display:flex;align-items:center;justify-content:center;font-size:22px;margin-top:-16px;box-shadow:0 8px 22px rgba(245,166,35,.5);transition:transform .2s}
+.cart-wrap:active .cart-orb{transform:scale(.92)}
+.notif-dot{width:8px;height:8px;background:var(--re);border-radius:50%;position:absolute;top:2px;right:18px;border:2px solid #fff}
+
+/* ═══ SPLASH ═══ */
+#sp{background:linear-gradient(165deg,var(--fo) 0%,var(--dk) 100%)}
+.blob{position:absolute;border-radius:50%;pointer-events:none}
+.bl1{width:380px;height:380px;background:radial-gradient(circle,rgba(72,185,122,.15) 0%,transparent 70%);top:-120px;right:-120px}
+.bl2{width:260px;height:260px;background:radial-gradient(circle,rgba(245,166,35,.1) 0%,transparent 70%);bottom:80px;left:-80px}
+.sp-inner{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 28px;position:relative;z-index:1}
+.sp-logo{width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,var(--mi),var(--fo));display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px rgba(245,166,35,.3),0 24px 50px rgba(0,0,0,.4);margin-bottom:22px}
+.sp-logo svg{width:62px;height:62px}
+.sp-h1{font-family:'Syne',sans-serif;font-size:29px;font-weight:800;color:#fff;text-align:center;line-height:1.15;margin-bottom:6px}
+.sp-h1 em{color:var(--go);font-style:normal}
+.sp-sub{font-size:11px;color:var(--mn);letter-spacing:3px;text-transform:uppercase;margin-bottom:28px}
+.sp-steps{width:100%;display:flex;flex-direction:column;gap:10px;margin-bottom:26px}
+.sp-step{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:background .2s}
+.sp-step:hover{background:rgba(255,255,255,.13)}.sp-ico{font-size:26px;flex-shrink:0}
+.sp-txt{font-size:12.5px;color:rgba(255,255,255,.85);line-height:1.4}.sp-txt strong{color:var(--go)}
+.sp-cta{width:100%;background:var(--go);color:var(--dk);border:none;border-radius:50px;padding:16px;font-size:15px;font-weight:900;font-family:'Nunito',sans-serif;cursor:pointer;box-shadow:0 10px 28px rgba(245,166,35,.45);transition:transform .15s}
+.sp-cta:active{transform:scale(.97)}
+.sp-dots{display:flex;gap:7px;margin-top:16px}
+.sp-dots span{width:28px;height:4px;border-radius:2px;background:rgba(255,255,255,.25)}
+.sp-dots span.on{background:var(--go);width:36px}
+
+/* ═══ HOME ═══ */
+#hm{background:var(--bg)}
+.hm-hdr{background:linear-gradient(155deg,var(--fo),var(--mi));padding:38px 16px 18px;flex-shrink:0;position:relative;overflow:hidden}
+.hm-hdr::after{content:'';position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.05);top:-70px;right:-70px}
+.hm-greet{font-size:12px;color:var(--mn);font-weight:700}
+.hm-name{font-size:20px;font-weight:900;color:#fff;margin-bottom:6px}.hm-name em{color:var(--go);font-style:normal}
+.hm-stats{display:flex;gap:8px;margin-bottom:12px}
+.hm-st{background:rgba(255,255,255,.12);border-radius:12px;padding:7px 10px;flex:1;text-align:center}
+.hm-stv{font-size:14px;font-weight:900;color:var(--go)}.hm-stl{font-size:9px;color:rgba(255,255,255,.6);margin-top:1px}
+.searchbar{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);border-radius:50px;padding:10px 16px;display:flex;align-items:center;gap:8px;cursor:pointer;transition:background .2s}
+.searchbar:hover{background:rgba(255,255,255,.22)}.searchbar span{font-size:11.5px;color:rgba(255,255,255,.6)}
+.promo-banner{background:linear-gradient(90deg,var(--go),var(--su));margin:12px 14px 0;border-radius:18px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;transition:transform .2s}
+.promo-banner:active{transform:scale(.98)}
+.pb-l .pt{font-size:13px;font-weight:900;color:var(--dk)}.pb-l .ps{font-size:10px;color:rgba(13,43,26,.7);margin-top:1px}
+.pb-badge{background:var(--dk);color:var(--go);font-size:12px;font-weight:900;padding:6px 12px;border-radius:50px}
+.catgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 14px;margin-bottom:14px}
+.catitem{background:#fff;border-radius:16px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;box-shadow:var(--cs);transition:transform .2s}
+.catitem:active{transform:scale(.95)}.catitem.sel{background:var(--fr);box-shadow:0 4px 16px rgba(72,185,122,.4)}
+.cat-ico{font-size:24px}.cat-lbl{font-size:9.5px;font-weight:800;color:var(--dk)}.catitem.sel .cat-lbl{color:#fff}
+
+/* ═══ MAP ═══ */
+#mp{background:var(--bg)}
+.mp-hdr{padding:38px 16px 10px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+.mp-ttl{font-size:18px;font-weight:900;color:var(--dk)}.mp-sub{font-size:11px;color:var(--gr);margin-top:1px}
+.mp-filter{background:var(--fr);color:#fff;border:none;font-size:10.5px;font-weight:800;font-family:'Nunito',sans-serif;padding:7px 16px;border-radius:50px;cursor:pointer}
+.mapview{flex:1;background:linear-gradient(145deg,#d4edda,#e8f5ed);margin:0 14px;border-radius:22px;position:relative;overflow:hidden;box-shadow:var(--cs)}
+.mapview::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(72,185,122,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(72,185,122,.12) 1px,transparent 1px);background-size:38px 38px}
+.st-h{position:absolute;left:0;right:0;height:10px;background:rgba(255,255,255,.75);border-radius:5px}
+.st-v{position:absolute;top:0;bottom:0;width:10px;background:rgba(255,255,255,.75);border-radius:5px}
+.mpin{position:absolute;display:flex;flex-direction:column;align-items:center;cursor:pointer;z-index:5;transition:transform .2s}
+.mpin:hover{transform:scale(1.08)}
+.mbub{color:#fff;font-size:11px;font-weight:900;padding:6px 11px;border-radius:50px;white-space:nowrap;border:2.5px solid rgba(255,255,255,.9);box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.mbub.gr{background:var(--fr)}.mbub.gd{background:var(--go);color:var(--dk)}.mbub.me{background:var(--fo);font-size:12px;padding:7px 14px}
+.mtail{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;margin-top:-1px}
+.mt-gr{border-top:7px solid var(--fr)}.mt-gd{border-top:7px solid var(--go)}.mt-fo{border-top:7px solid var(--fo)}
+.map-cards{display:flex;gap:10px;padding:10px 14px;overflow-x:auto;flex-shrink:0}.map-cards::-webkit-scrollbar{display:none}
+.mc{background:#fff;border-radius:15px;padding:10px;display:flex;gap:9px;align-items:center;flex-shrink:0;width:165px;cursor:pointer;box-shadow:var(--cs);transition:all .2s;border:2px solid transparent}
+.mc:active{transform:scale(.97)}.mc.sel{border-color:var(--fr)}
+.mc-ico{width:38px;height:38px;border-radius:11px;background:var(--li);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.mc-name{font-size:11px;font-weight:900;color:var(--dk)}.mc-info{font-size:9px;color:var(--gr);margin-top:1px}
+.mc-price{font-size:12px;font-weight:900;color:var(--fr);margin-top:2px}.mc-pct{font-size:9px;color:var(--re);font-weight:800}
+
+/* ═══ CART ═══ */
+#ct{background:var(--bg)}
+.ct-hdr{background:linear-gradient(155deg,var(--fo),var(--mi));padding:38px 16px 16px;flex-shrink:0}
+.ct-ttl{font-size:20px;font-weight:900;color:#fff}.ct-sub{font-size:11px;color:var(--mn);margin-top:2px}
+.cart-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+.ce-ico{font-size:64px;margin-bottom:16px;opacity:.7}
+.ce-ttl{font-size:18px;font-weight:900;color:var(--dk);margin-bottom:6px}
+.ce-sub{font-size:13px;color:var(--gr);text-align:center;line-height:1.5;margin-bottom:24px}
+.ce-btn{background:var(--go);color:var(--dk);border:none;border-radius:50px;padding:13px 28px;font-size:14px;font-weight:900;font-family:'Nunito',sans-serif;cursor:pointer;box-shadow:0 8px 20px rgba(245,166,35,.4);transition:transform .15s}
+.ce-btn:active{transform:scale(.97)}
+
+/* ═══ FAVORITES ═══ */
+#fv{background:var(--bg)}
+.fv-hdr{background:linear-gradient(155deg,var(--fo),var(--mi));padding:38px 16px 16px;flex-shrink:0}
+.fv-ttl{font-size:20px;font-weight:900;color:#fff}.fv-sub{font-size:11px;color:var(--mn);margin-top:2px}
+
+/* ═══ DETAIL ═══ */
+#dt{background:var(--bg)}
+.dt-hero{background:linear-gradient(145deg,var(--fo),var(--mi));padding:42px 16px 18px;flex-shrink:0;position:relative;overflow:hidden}
+.dt-hero::before{content:'🍱';position:absolute;font-size:150px;right:-20px;top:-15px;opacity:.12;pointer-events:none}
+.back-btn{background:rgba(255,255,255,.15);border:none;color:#fff;font-size:22px;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:12px;cursor:pointer;transition:background .2s}
+.back-btn:hover{background:rgba(255,255,255,.25)}
+.hero-tag{display:inline-block;background:rgba(255,255,255,.15);color:var(--mn);font-size:10px;font-weight:800;padding:3px 10px;border-radius:50px;margin-bottom:6px;text-transform:uppercase;letter-spacing:1px}
+.hero-ttl{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:#fff;line-height:1.2}
+.hero-shop{font-size:12px;color:var(--mn);margin-top:3px}
+.hero-bdgs{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+.hbdg{background:rgba(255,255,255,.13);color:#fff;font-size:10px;font-weight:700;padding:4px 10px;border-radius:50px}
+.hbdg.gd{background:rgba(245,166,35,.3);color:var(--go)}.hbdg.rd{background:rgba(224,82,82,.3);color:#ff9a9a}
+.dt-body{flex:1;overflow-y:auto;padding:14px}.dt-body::-webkit-scrollbar{display:none}
+.price-row{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.pbig{font-size:32px;font-weight:900;color:var(--fr)}.pold{font-size:15px;color:var(--gr);text-decoration:line-through}
+.pbdg{background:var(--re);color:#fff;font-size:12px;font-weight:900;padding:4px 11px;border-radius:50px}
+.igrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.ibox{background:#fff;border-radius:14px;padding:11px;box-shadow:var(--cs);text-align:center}
+.iem{font-size:22px;margin-bottom:2px}.ilbl{font-size:9px;color:var(--gr);text-transform:uppercase;letter-spacing:.5px}
+.ival{font-size:13px;font-weight:900;color:var(--dk);margin-top:1px}.ival.rd{color:var(--re)}
+.slbl{font-size:12px;font-weight:900;color:var(--dk);margin-bottom:8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tag{background:var(--li);border-radius:50px;padding:5px 12px;font-size:11px;color:var(--mi);font-weight:700;cursor:pointer;transition:background .2s}
+.tag:active{background:var(--mn)}
+.rev-list{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.rev{background:#fff;border-radius:14px;padding:10px;box-shadow:var(--cs)}
+.rev-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.rev-name{font-size:11px;font-weight:900;color:var(--dk)}.rev-stars{font-size:10px;color:var(--go)}
+.rev-txt{font-size:10.5px;color:var(--gr);line-height:1.45}
+.cta{width:100%;background:linear-gradient(90deg,var(--go),var(--su));color:var(--dk);border:none;border-radius:50px;padding:16px;font-size:15px;font-weight:900;font-family:'Nunito',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;box-shadow:0 10px 26px rgba(245,166,35,.4);transition:transform .15s}
+.cta:active{transform:scale(.97)}
+
+/* ═══ CONFIRM ═══ */
+#cf{background:var(--bg)}
+.cf-body{flex:1;display:flex;flex-direction:column;align-items:center;padding:10px 20px 20px;overflow-y:auto}.cf-body::-webkit-scrollbar{display:none}
+@keyframes popIn{0%{transform:scale(0);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(72,185,122,.3)}50%{box-shadow:0 0 0 18px rgba(72,185,122,.04)}}
+.cf-ring{width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,var(--fr),var(--mi));display:flex;align-items:center;justify-content:center;font-size:46px;margin:12px 0 14px;animation:popIn .5s ease both,pulse 2.5s ease .5s infinite}
+.cf-ttl{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--dk);margin-bottom:3px}
+.cf-sub{font-size:12px;color:var(--gr);text-align:center;margin-bottom:16px}
+.receipt{background:#fff;border-radius:20px;padding:14px;width:100%;box-shadow:var(--cs);margin-bottom:12px}
+.rrow{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px dashed var(--li)}.rrow:last-child{border-bottom:none}
+.rlbl{font-size:11px;color:var(--gr)}.rval{font-size:12px;font-weight:800;color:var(--dk)}
+.rval.gn{color:var(--fr)}.rval.gd{color:var(--go)}
+.qr-box{background:#fff;border-radius:18px;padding:14px;width:100%;text-align:center;box-shadow:var(--cs);margin-bottom:12px}
+.qr{display:inline-grid;grid-template-columns:repeat(7,10px);gap:3.5px;margin-bottom:7px}
+.qc{width:10px;height:10px;border-radius:1.5px}.qc.d{background:var(--dk)}.qc.l{background:transparent}
+.qr-id{font-size:10px;color:var(--gr);font-weight:700;letter-spacing:1px}
+.cf-acts{display:flex;gap:10px;width:100%}
+.btn-s{flex:1;background:var(--li);color:var(--mi);border:none;border-radius:50px;padding:13px;font-size:13px;font-weight:800;font-family:'Nunito',sans-serif;cursor:pointer;transition:background .2s}.btn-s:active{background:var(--mn)}
+.btn-h{flex:1;background:var(--fr);color:#fff;border:none;border-radius:50px;padding:13px;font-size:13px;font-weight:800;font-family:'Nunito',sans-serif;cursor:pointer;box-shadow:0 6px 16px rgba(72,185,122,.35);transition:transform .15s}.btn-h:active{transform:scale(.97)}
+
+/* ═══ PROFILE ═══ */
+#pf{background:var(--bg)}
+.pf-hero{background:linear-gradient(155deg,var(--fo),var(--mi));padding:38px 16px 20px;flex-shrink:0;text-align:center}
+.pf-av{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--go),var(--su));display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 10px;box-shadow:0 0 0 4px rgba(255,255,255,.2)}
+.pf-name{font-family:'Syne',sans-serif;font-size:19px;font-weight:800;color:#fff}
+.pf-email{font-size:11px;color:var(--mn);margin-top:2px}
+.pf-stats{display:flex;gap:8px;margin-top:12px}
+.pf-stat{flex:1;background:rgba(255,255,255,.12);border-radius:14px;padding:10px;text-align:center}
+.pf-sv{font-size:18px;font-weight:900;color:var(--go)}.pf-sl{font-size:9px;color:rgba(255,255,255,.6);margin-top:2px}
+.pf-body{flex:1;overflow-y:auto;padding:14px}.pf-body::-webkit-scrollbar{display:none}
+.pf-sec{font-size:11px;font-weight:800;color:var(--gr);letter-spacing:1.5px;text-transform:uppercase;margin:10px 0 8px}
+.pf-row{background:#fff;border-radius:14px;padding:13px 14px;display:flex;align-items:center;gap:12px;margin-bottom:8px;cursor:pointer;box-shadow:var(--cs);transition:transform .2s}
+.pf-row:active{transform:scale(.98)}
+.pf-ico{font-size:20px;width:36px;text-align:center}.pf-lbl{font-size:13px;font-weight:700;color:var(--dk);flex:1}.pf-sub-lbl{font-size:10px;color:var(--gr);margin-top:1px}.pf-arr{font-size:14px;color:var(--gr)}
+.pf-badge{background:var(--re);color:#fff;font-size:9px;font-weight:900;padding:2px 7px;border-radius:50px}
+.eco-card{background:linear-gradient(135deg,var(--fo),var(--mi));border-radius:18px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:transform .2s}
+.eco-card:active{transform:scale(.98)}.eco-t{font-size:13px;font-weight:900;color:#fff}.eco-s{font-size:10px;color:var(--mn);margin-top:2px}
+.eco-n{font-size:28px;font-weight:900;color:var(--go);text-align:right}.eco-u{font-size:9px;color:var(--mn);text-align:right}
+
+/* TOAST */
+@keyframes tIn{from{transform:translateY(16px) translateX(-50%);opacity:0}to{transform:translateY(0) translateX(-50%);opacity:1}}
+@keyframes tOut{to{opacity:0;transform:translateY(8px) translateX(-50%)}}
+.toast{position:absolute;bottom:88px;left:50%;transform:translateX(-50%);background:rgba(13,43,26,.95);color:#fff;border-radius:50px;padding:10px 20px;font-size:12px;font-weight:700;white-space:nowrap;z-index:200;border:1px solid rgba(72,185,122,.3);backdrop-filter:blur(8px);animation:tIn .3s ease both;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="scene">
+
+<!-- LEFT PANEL -->
+<div class="panel">
+  <div class="pcard">
+    <div class="ptitle">📊 Stats DiokoFood</div>
+    <div class="pstat"><span class="ps-l">Paniers sauvés / jour</span><span class="ps-v g">500+</span></div>
+    <div class="pstat"><span class="ps-l">Économie moyenne</span><span class="ps-v o">−62%</span></div>
+    <div class="pstat"><span class="ps-l">Partenaires actifs</span><span class="ps-v">100 restos</span></div>
+    <div class="pstat"><span class="ps-l">Zones Dakar couvertes</span><span class="ps-v">14 communes</span></div>
+    <div class="pstat"><span class="ps-l">Utilisateurs actifs</span><span class="ps-v g">4 800</span></div>
+    <div class="pstat"><span class="ps-l">Paiement</span><span class="ps-v g">Wave · Orange Money</span></div>
+  </div>
+  <div class="pcard">
+    <div class="ptitle">🚀 Comment ça marche</div>
+    <div class="flow">
+      <div class="fstep"><div class="fnum">1</div><div class="ftxt">Parcours les <strong>paniers disponibles</strong> près de toi</div></div>
+      <div class="fstep"><div class="fnum">2</div><div class="ftxt">Réserve & paie via <strong>Wave ou Orange Money</strong></div></div>
+      <div class="fstep"><div class="fnum">3</div><div class="ftxt">Collecte au <strong>créneau indiqué</strong> par le resto</div></div>
+      <div class="fstep"><div class="fnum">4</div><div class="ftxt">Présente ton <strong>QR code</strong> — c'est tout !</div></div>
+    </div>
+    <div class="pgold">🌿 Anti-gaspi · Dakar 2025</div>
+  </div>
+</div>
+
+<!-- PHONE -->
+<div class="phone-shell">
+  <div class="notch"><div class="ncam"></div></div>
+  <div class="phone-screen" id="phone">
+
+    <!-- SPLASH -->
+    <div class="screen active" id="sp">
+      <div class="blob bl1"></div><div class="blob bl2"></div>
+      <div class="sbar lght"><span>9:41</span><span>🔋 100%</span></div>
+      <div class="sp-inner">
+        <div class="sp-logo">
+          <svg viewBox="0 0 62 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M15 36 Q31 48 47 36" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="31" y1="36" x2="31" y2="22" stroke="white" stroke-width="3" stroke-linecap="round"/>
+            <path d="M31 22 Q41 15 42 22 Q37 27 31 27 Z" fill="#F5A623"/>
+            <path d="M31 26 Q23 21 24 27 Q27 28.5 31 27 Z" fill="#A8DBBE"/>
+          </svg>
+        </div>
+        <div class="sp-h1">Sauve tes <em>repas</em><br>préférés à Dakar 🌍</div>
+        <div class="sp-sub">Anti-Gaspi · Mobile · Dakar</div>
+        <div class="sp-steps">
+          <div class="sp-step"><div class="sp-ico">🥗</div><div class="sp-txt">Des <strong>paniers surprise</strong> à −60% dans les restaurants et boulangeries de Dakar</div></div>
+          <div class="sp-step"><div class="sp-ico">💸</div><div class="sp-txt">Paiement facile via <strong>Wave & Orange Money</strong> — sans carte bancaire</div></div>
+          <div class="sp-step"><div class="sp-ico">🌿</div><div class="sp-txt">Chaque panier sauvé = <strong>impact réel</strong> contre le gaspillage alimentaire</div></div>
+        </div>
+        <button class="sp-cta" onclick="go('hm')">Commencer 🚀</button>
+        <div class="sp-dots"><span class="on"></span><span></span><span></span></div>
+      </div>
+    </div>
+
+    <!-- HOME -->
+    <div class="screen" id="hm">
+      <div class="sbar lght"><span>9:41</span><span>🔋</span></div>
+      <div class="hm-hdr">
+        <div class="hm-greet">Bonsoir 👋</div>
+        <div class="hm-name"><em>Aminata</em>, voici tes paniers du soir</div>
+        <div class="hm-stats">
+          <div class="hm-st"><div class="hm-stv">12</div><div class="hm-stl">Repas sauvés</div></div>
+          <div class="hm-st"><div class="hm-stv">18 500F</div><div class="hm-stl">Économisés</div></div>
+          <div class="hm-st"><div class="hm-stv">4.9 ⭐</div><div class="hm-stl">Ma note</div></div>
+        </div>
+        <div class="searchbar" onclick="toast('🔍 Rechercher un restaurant, une boulangerie…')">
+          <span>🔍</span><span>Restaurants, boulangeries…</span>
+        </div>
+      </div>
+      <div class="scroll">
+        <div class="promo-banner" onclick="toast('🎉 Code DAKAR10 copié ! −10% sur ta prochaine commande')">
+          <div class="pb-l"><div class="pt">🎁 Offre de bienvenue</div><div class="ps">−10% avec le code DAKAR10</div></div>
+          <div class="pb-badge">Copier</div>
+        </div>
+        <div class="sec" style="margin-top:12px">Catégories</div>
+        <div class="catgrid" id="catgrid">
+          <div class="catitem sel" onclick="selCat(this,'Tous')"><div class="cat-ico">🍽️</div><div class="cat-lbl">Tous</div></div>
+          <div class="catitem" onclick="selCat(this,'Boulangeries')"><div class="cat-ico">🥐</div><div class="cat-lbl">Boulan.</div></div>
+          <div class="catitem" onclick="selCat(this,'Restaurants')"><div class="cat-ico">🍱</div><div class="cat-lbl">Restos</div></div>
+          <div class="catitem" onclick="selCat(this,'Marchés')"><div class="cat-ico">🛒</div><div class="cat-lbl">Marchés</div></div>
+        </div>
+        <div class="sec">⚡ Expire bientôt</div>
+        <div class="hscroll">
+          <div class="fcard" onclick="go('dt')">
+            <div class="fcard-img" style="background:#FFF8E7">🍱<div class="pct">−65%</div><div class="timer">⏱ 20h30</div></div>
+            <div class="fcard-body"><div class="fc-name">Panier Thiéboudiène</div><div class="fc-shop">Chez Mariama · Plateau</div><div class="fc-stars">⭐⭐⭐⭐⭐ 48 avis</div><div class="fc-row"><div><div class="fc-price">2 500 F</div><div class="fc-old">7 000 F</div></div><div class="fc-dist">0.4 km</div></div></div>
+          </div>
+          <div class="fcard" onclick="toast('🥐 Boulangerie du Plateau — 3 paniers restants')">
+            <div class="fcard-img" style="background:#F0FAF4">🥐<div class="pct">−50%</div><div class="timer">⏱ 20h00</div></div>
+            <div class="fcard-body"><div class="fc-name">Pain & Viennoiseries</div><div class="fc-shop">Boul. du Plateau</div><div class="fc-stars">⭐⭐⭐⭐½ 31 avis</div><div class="fc-row"><div><div class="fc-price">1 500 F</div><div class="fc-old">3 000 F</div></div><div class="fc-dist">0.3 km</div></div></div>
+          </div>
+          <div class="fcard" onclick="toast('🍰 Pâtisserie Dakar — 2 paniers restants')">
+            <div class="fcard-img" style="background:#FFF0F0">🍰<div class="pct">−55%</div><div class="timer">⏱ 21h00</div></div>
+            <div class="fcard-body"><div class="fc-name">Gâteaux & Tartes</div><div class="fc-shop">Pâtisserie Dakar</div><div class="fc-stars">⭐⭐⭐⭐ 22 avis</div><div class="fc-row"><div><div class="fc-price">2 000 F</div><div class="fc-old">4 500 F</div></div><div class="fc-dist">1.2 km</div></div></div>
+          </div>
+          <div class="fcard" onclick="toast('🥩 Dibi House Médina — 5 paniers restants')">
+            <div class="fcard-img" style="background:#FFF5F0">🥩<div class="pct">−60%</div><div class="timer">⏱ 22h00</div></div>
+            <div class="fcard-body"><div class="fc-name">Dibi & Brochettes</div><div class="fc-shop">Dibi House · Médina</div><div class="fc-stars">⭐⭐⭐⭐⭐ 67 avis</div><div class="fc-row"><div><div class="fc-price">2 200 F</div><div class="fc-old">5 500 F</div></div><div class="fc-dist">0.8 km</div></div></div>
+          </div>
+        </div>
+        <div class="sec">🌿 Près de toi · Dakar Plateau</div>
+        <div class="lcard ft" onclick="go('dt')">
+          <div class="lc-ico">🥗<div class="lc-badge">3</div></div>
+          <div class="lc-body"><div class="lc-name">Salade & Wraps Bio</div><div class="lc-info">Restaurant Almadies · 0.6 km</div><div class="lc-tags"><span class="lc-tag">Végétarien</span><span class="lc-tag">Bio</span></div></div>
+          <div class="lc-right"><div class="lc-price">1 800 F</div><div class="lc-old">5 000 F</div><div class="tpill">⏱ 21h00</div></div>
+        </div>
+        <div class="lcard" onclick="toast('🍜 Yassa Poulet + Riz — Maquis Almadies')">
+          <div class="lc-ico">🍜</div>
+          <div class="lc-body"><div class="lc-name">Yassa Poulet + Riz</div><div class="lc-info">Maquis Almadies · 0.9 km</div><div class="lc-tags"><span class="lc-tag">Plat du jour</span></div></div>
+          <div class="lc-right"><div class="lc-price">3 000 F</div><div class="lc-old">8 000 F</div><div class="tpill">⏱ 20h45</div></div>
+        </div>
+        <div class="lcard" onclick="toast('🥬 Green Bowl Sénégalais — Café Teranga')">
+          <div class="lc-ico">🥬</div>
+          <div class="lc-body"><div class="lc-name">Green Bowl Sénégalais</div><div class="lc-info">Café Teranga · 1.1 km</div><div class="lc-tags"><span class="lc-tag">Healthy</span><span class="lc-tag">Nouveau</span></div></div>
+          <div class="lc-right"><div class="lc-price">2 500 F</div><div class="lc-old">6 500 F</div><div class="tpill">⏱ 21h30</div></div>
+        </div>
+        <div class="lcard" onclick="toast('🐟 Thiof Grillé — Resto du Port')">
+          <div class="lc-ico">🐟</div>
+          <div class="lc-body"><div class="lc-name">Thiof Grillé + Légumes</div><div class="lc-info">Resto du Port · 1.4 km</div><div class="lc-tags"><span class="lc-tag">Poisson</span><span class="lc-tag">Grillé</span></div></div>
+          <div class="lc-right"><div class="lc-price">3 500 F</div><div class="lc-old">9 000 F</div><div class="tpill">⏱ 20h30</div></div>
+        </div>
+        <div class="lcard" onclick="toast('🫙 Ndambé & Galettes — Boulangerie HLM')">
+          <div class="lc-ico">🫙</div>
+          <div class="lc-body"><div class="lc-name">Ndambé & Galettes</div><div class="lc-info">Boulangerie HLM · 1.6 km</div><div class="lc-tags"><span class="lc-tag">Traditionnel</span></div></div>
+          <div class="lc-right"><div class="lc-price">1 200 F</div><div class="lc-old">3 500 F</div><div class="tpill">⏱ 19h30</div></div>
+        </div>
+        <div style="height:14px"></div>
+      </div>
+      <div class="bnav">
+        <button class="bn on" onclick="go('hm')"><span class="ico">🏠</span>Accueil</button>
+        <button class="bn" onclick="go('mp')"><span class="ico">🗺️</span>Carte</button>
+        <button class="cart-wrap" onclick="go('ct')"><div class="cart-orb">🛒</div></button>
+        <button class="bn" onclick="go('fv')" style="position:relative"><span class="ico">❤️</span>Favoris<div class="notif-dot"></div></button>
+        <button class="bn" onclick="go('pf')"><span class="ico">👤</span>Profil</button>
+      </div>
+    </div>
+
+    <!-- MAP -->
+    <div class="screen" id="mp">
+      <div class="sbar drk"><span>9:41</span><span>🔋</span></div>
+      <div class="mp-hdr">
+        <div><div class="mp-ttl">📍 Carte Dakar</div><div class="mp-sub">11 paniers disponibles près de toi</div></div>
+        <button class="mp-filter" onclick="toast('🔧 Filtres : distance, prix, type de cuisine')">Filtrer</button>
+      </div>
+      <div class="mapview">
+        <div class="st-h" style="top:36%"></div><div class="st-h" style="top:63%"></div>
+        <div class="st-v" style="left:27%"></div><div class="st-v" style="left:62%"></div>
+        <div class="mpin" style="top:10%;left:12%" onclick="go('dt')"><div class="mbub gr">🥐 1 500F</div><div class="mtail mt-gr"></div></div>
+        <div class="mpin" style="top:7%;left:54%" onclick="go('dt')"><div class="mbub gd">🍱 2 500F ⭐</div><div class="mtail mt-gd"></div></div>
+        <div class="mpin" style="top:42%;left:70%" onclick="toast('🥗 Salade Bio — 1 800F · 0.6 km')"><div class="mbub gr">🥗 1 800F</div><div class="mtail mt-gr"></div></div>
+        <div class="mpin" style="top:65%;left:36%" onclick="toast('🍞 Boulangerie HLM — 800F · 1.6 km')"><div class="mbub gr">🍞 800F</div><div class="mtail mt-gr"></div></div>
+        <div class="mpin" style="top:55%;left:58%" onclick="toast('🍜 Yassa Poulet — 3 000F · 0.9 km')"><div class="mbub gr">🍜 3 000F</div><div class="mtail mt-gr"></div></div>
+        <div class="mpin" style="top:78%;left:72%" onclick="toast('🐟 Thiof Grillé — 3 500F · 1.4 km')"><div class="mbub gr">🐟 3 500F</div><div class="mtail mt-gr"></div></div>
+        <div class="mpin" style="top:25%;left:40%"><div class="mbub me">📍 Toi</div><div class="mtail mt-fo"></div></div>
+      </div>
+      <div class="map-cards">
+        <div class="mc sel" onclick="go('dt')"><div class="mc-ico">🥐</div><div><div class="mc-name">Boul. Plateau</div><div class="mc-info">0.3 km · 20h30</div><div class="mc-price">1 500F <span class="mc-pct">−50%</span></div></div></div>
+        <div class="mc" onclick="go('dt')"><div class="mc-ico">🍱</div><div><div class="mc-name">Chez Mariama</div><div class="mc-info">0.4 km · 21h00</div><div class="mc-price">2 500F <span class="mc-pct">−65%</span></div></div></div>
+        <div class="mc" onclick="toast('🥗 Resto Almadies — 1 800F')"><div class="mc-ico">🥗</div><div><div class="mc-name">Resto Almadies</div><div class="mc-info">0.6 km · 21h00</div><div class="mc-price">1 800F <span class="mc-pct">−64%</span></div></div></div>
+        <div class="mc" onclick="toast('🍜 Maquis Almadies — 3 000F')"><div class="mc-ico">🍜</div><div><div class="mc-name">Maquis Almadies</div><div class="mc-info">0.9 km · 20h45</div><div class="mc-price">3 000F <span class="mc-pct">−62%</span></div></div></div>
+      </div>
+      <div class="bnav">
+        <button class="bn" onclick="go('hm')"><span class="ico">🏠</span>Accueil</button>
+        <button class="bn on" onclick="go('mp')"><span class="ico">🗺️</span>Carte</button>
+        <button class="cart-wrap" onclick="go('ct')"><div class="cart-orb">🛒</div></button>
+        <button class="bn" onclick="go('fv')" style="position:relative"><span class="ico">❤️</span>Favoris<div class="notif-dot"></div></button>
+        <button class="bn" onclick="go('pf')"><span class="ico">👤</span>Profil</button>
+      </div>
+    </div>
+
+    <!-- CART -->
+    <div class="screen" id="ct">
+      <div class="sbar lght"><span>9:41</span><span>🔋</span></div>
+      <div class="ct-hdr"><div class="ct-ttl">🛒 Mon Panier</div><div class="ct-sub">Prêt à réserver ?</div></div>
+      <div class="cart-empty">
+        <div class="ce-ico">🛒</div>
+        <div class="ce-ttl">Panier vide</div>
+        <div class="ce-sub">Ajoute un panier surprise depuis l'accueil ou la carte pour commencer à économiser</div>
+        <button class="ce-btn" onclick="go('hm')">🔍 Parcourir les paniers</button>
+      </div>
+      <div class="bnav">
+        <button class="bn" onclick="go('hm')"><span class="ico">🏠</span>Accueil</button>
+        <button class="bn" onclick="go('mp')"><span class="ico">🗺️</span>Carte</button>
+        <button class="cart-wrap" onclick="go('ct')"><div class="cart-orb" style="background:var(--re)">🛒</div></button>
+        <button class="bn" onclick="go('fv')" style="position:relative"><span class="ico">❤️</span>Favoris<div class="notif-dot"></div></button>
+        <button class="bn" onclick="go('pf')"><span class="ico">👤</span>Profil</button>
+      </div>
+    </div>
+
+    <!-- FAVORITES -->
+    <div class="screen" id="fv">
+      <div class="sbar lght"><span>9:41</span><span>🔋</span></div>
+      <div class="fv-hdr"><div class="fv-ttl">❤️ Mes Favoris</div><div class="fv-sub">3 restaurants sauvegardés</div></div>
+      <div class="scroll" style="padding-top:12px">
+        <div class="lcard ft" onclick="go('dt')">
+          <div class="lc-ico">🍱</div>
+          <div class="lc-body"><div class="lc-name">Chez Mariama</div><div class="lc-info">Plateau · ⭐ 4.9 · 48 avis</div><div class="lc-tags"><span class="lc-tag">Thiéboudiène</span><span class="lc-tag">−65%</span></div></div>
+          <div class="lc-right"><div class="lc-price">2 500 F</div><div class="lc-old">7 000 F</div><div class="tpill">Ouvert ce soir</div></div>
+        </div>
+        <div class="lcard" onclick="toast('🥐 Boulangerie du Plateau — Ouvert ce soir 20h00')">
+          <div class="lc-ico">🥐</div>
+          <div class="lc-body"><div class="lc-name">Boulangerie du Plateau</div><div class="lc-info">Plateau · ⭐ 4.7 · 31 avis</div><div class="lc-tags"><span class="lc-tag">Boulangerie</span><span class="lc-tag">−50%</span></div></div>
+          <div class="lc-right"><div class="lc-price">1 500 F</div><div class="lc-old">3 000 F</div><div class="tpill">Ouvert ce soir</div></div>
+        </div>
+        <div class="lcard" onclick="toast('🍜 Maquis Almadies — Fermé ce soir, ouvert demain')">
+          <div class="lc-ico">🍜</div>
+          <div class="lc-body"><div class="lc-name">Maquis Almadies</div><div class="lc-info">Almadies · ⭐ 4.6 · 22 avis</div><div class="lc-tags"><span class="lc-tag">Yassa</span><span class="lc-tag">Grillades</span></div></div>
+          <div class="lc-right"><div class="lc-price" style="color:var(--gr)">Fermé</div><div class="tpill" style="background:rgba(107,114,128,.12);color:var(--gr)">Demain</div></div>
+        </div>
+        <div style="height:14px"></div>
+      </div>
+      <div class="bnav">
+        <button class="bn" onclick="go('hm')"><span class="ico">🏠</span>Accueil</button>
+        <button class="bn" onclick="go('mp')"><span class="ico">🗺️</span>Carte</button>
+        <button class="cart-wrap" onclick="go('ct')"><div class="cart-orb">🛒</div></button>
+        <button class="bn on" onclick="go('fv')"><span class="ico">❤️</span>Favoris</button>
+        <button class="bn" onclick="go('pf')"><span class="ico">👤</span>Profil</button>
+      </div>
+    </div>
+
+    <!-- DETAIL -->
+    <div class="screen" id="dt">
+      <div class="sbar lght"><span>9:41</span><span>🔋</span></div>
+      <div class="dt-hero">
+        <button class="back-btn" onclick="back()">←</button>
+        <div class="hero-tag">🌿 Anti-Gaspi · Plateau</div>
+        <div class="hero-ttl">Panier Surprise<br>Thiéboudiène 🍱</div>
+        <div class="hero-shop">📍 Chez Mariama · Dakar Plateau · 0.4 km</div>
+        <div class="hero-bdgs">
+          <div class="hbdg">⏱ 20h30 – 21h00</div>
+          <div class="hbdg gd">−65%</div>
+          <div class="hbdg rd">⚡ 3 restants</div>
+          <div class="hbdg">⭐ 4.9 (48 avis)</div>
+        </div>
+      </div>
+      <div class="dt-body">
+        <div class="price-row">
+          <div class="pbig">2 500 F</div><div class="pold">7 000 F</div><div class="pbdg">−65%</div>
+        </div>
+        <div class="igrid">
+          <div class="ibox"><div class="iem">📍</div><div class="ilbl">Distance</div><div class="ival">0.4 km</div></div>
+          <div class="ibox"><div class="iem">⏱</div><div class="ilbl">Collecte</div><div class="ival">20h30</div></div>
+          <div class="ibox"><div class="iem">🛍️</div><div class="ilbl">Restants</div><div class="ival rd">3</div></div>
+          <div class="ibox"><div class="iem">⭐</div><div class="ilbl">Note</div><div class="ival">4.9 / 5</div></div>
+        </div>
+        <div class="slbl">🎁 Contenu probable du panier</div>
+        <div class="tags">
+          <div class="tag" onclick="toast('🍚 Riz cuit vapeur — inclus')">Riz</div>
+          <div class="tag" onclick="toast('🐟 Poisson braisé du jour — inclus')">Poisson braisé</div>
+          <div class="tag" onclick="toast('🥦 Légumes de saison — inclus')">Légumes</div>
+          <div class="tag" onclick="toast('🍅 Sauce tomate maison — incluse')">Sauce tomate</div>
+          <div class="tag" onclick="toast('🍰 Dessert surprise — inclus')">Dessert</div>
+        </div>
+        <div class="slbl">💳 Modes de paiement</div>
+        <div class="tags" style="margin-bottom:14px">
+          <div class="tag" onclick="toast('📱 Wave sélectionné — scan du QR code à la caisse')">📱 Wave</div>
+          <div class="tag" onclick="toast('🟠 Orange Money sélectionné — paiement sécurisé')">🟠 Orange Money</div>
+          <div class="tag" onclick="toast('💵 Paiement cash accepté sur place')">💵 Cash</div>
+        </div>
+        <div class="slbl">⭐ Derniers avis (48)</div>
+        <div class="rev-list">
+          <div class="rev"><div class="rev-top"><span class="rev-name">Fatou D.</span><span class="rev-stars">⭐⭐⭐⭐⭐</span></div><div class="rev-txt">"Super bon thiéboudiène, le poisson était frais. J'y retourne demain !"</div></div>
+          <div class="rev"><div class="rev-top"><span class="rev-name">Moussa K.</span><span class="rev-stars">⭐⭐⭐⭐⭐</span></div><div class="rev-txt">"2 500F pour un repas complet de qualité, c'est incroyable. Merci DiokoFood !"</div></div>
+          <div class="rev"><div class="rev-top"><span class="rev-name">Awa S.</span><span class="rev-stars">⭐⭐⭐⭐</span></div><div class="rev-txt">"Bon rapport qualité-prix. Le panier était bien rempli, je recommande."</div></div>
+        </div>
+        <button class="cta" onclick="go('cf')"><span>🛒</span>Réserver maintenant</button>
+      </div>
+    </div>
+
+    <!-- CONFIRM -->
+    <div class="screen" id="cf">
+      <div class="sbar drk" style="padding-top:42px"><span>9:41</span><span>🔋</span></div>
+      <div class="cf-body">
+        <div class="cf-ring">✅</div>
+        <div class="cf-ttl">Panier réservé ! 🎉</div>
+        <div class="cf-sub">Présente ton QR code à la collecte<br>entre 20h30 et 21h00</div>
+        <div class="receipt">
+          <div class="rrow"><span class="rlbl">Commande</span><span class="rval">Panier Thiéboudiène</span></div>
+          <div class="rrow"><span class="rlbl">Restaurant</span><span class="rval">Chez Mariama</span></div>
+          <div class="rrow"><span class="rlbl">Adresse</span><span class="rval">Rue Carnot, Plateau</span></div>
+          <div class="rrow"><span class="rlbl">Collecte</span><span class="rval">20h30 – 21h00</span></div>
+          <div class="rrow"><span class="rlbl">Paiement</span><span class="rval">Wave ✓</span></div>
+          <div class="rrow"><span class="rlbl">Total payé</span><span class="rval gn">2 500 FCFA</span></div>
+          <div class="rrow"><span class="rlbl">Tu as économisé</span><span class="rval gd">4 500 FCFA 🎉</span></div>
+          <div class="rrow"><span class="rlbl">CO₂ évité</span><span class="rval gn">~1.8 kg ♻️</span></div>
+        </div>
+        <div class="qr-box">
+          <div class="qr">
+            <div class="qc d"></div><div class="qc d"></div><div class="qc d"></div><div class="qc l"></div><div class="qc d"></div><div class="qc d"></div><div class="qc d"></div>
+            <div class="qc d"></div><div class="qc l"></div><div class="qc d"></div><div class="qc d"></div><div class="qc l"></div><div class="qc l"></div><div class="qc d"></div>
+            <div class="qc d"></div><div class="qc l"></div><div class="qc d"></div><div class="qc l"></div><div class="qc d"></div><div class="qc l"></div><div class="qc d"></div>
+            <div class="qc l"></div><div class="qc d"></div><div class="qc l"></div><div class="qc d"></div><div class="qc l"></div><div class="qc d"></div><div class="qc l"></div>
+            <div class="qc d"></div><div class="qc l"></div><div class="qc d"></div><div class="qc l"></div><div class="qc d"></div><div class="qc l"></div><div class="qc d"></div>
+            <div class="qc d"></div><div class="qc d"></div><div class="qc l"></div><div class="qc d"></div><div class="qc l"></div><div class="qc d"></div><div class="qc d"></div>
+            <div class="qc d"></div><div class="qc d"></div><div class="qc d"></div><div class="qc l"></div><div class="qc d"></div><div class="qc d"></div><div class="qc d"></div>
+          </div>
+          <div class="qr-id">#DF-20241115-3421</div>
+        </div>
+        <div class="cf-acts">
+          <button class="btn-s" onclick="toast('📤 Partage du QR code en cours…')">📤 Partager</button>
+          <button class="btn-h" onclick="go('hm')">🏠 Accueil</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="screen" id="pf">
+      <div class="sbar lght"><span>9:41</span><span>🔋</span></div>
+      <div class="pf-hero">
+        <div class="pf-av">👩🏾</div>
+        <div class="pf-name">Aminata Diallo</div>
+        <div class="pf-email">aminata.d@gmail.com · Dakar Plateau</div>
+        <div class="pf-stats">
+          <div class="pf-stat"><div class="pf-sv">12</div><div class="pf-sl">Repas sauvés</div></div>
+          <div class="pf-stat"><div class="pf-sv">18 500F</div><div class="pf-sl">Économisés</div></div>
+          <div class="pf-stat"><div class="pf-sv">4.9⭐</div><div class="pf-sl">Ma note</div></div>
+        </div>
+      </div>
+      <div class="pf-body">
+        <div class="eco-card" onclick="toast('🌿 21.6 kg CO₂ évités — équivalent à 180 km en voiture !')">
+          <div><div class="eco-t">🌱 Mon Impact Écologique</div><div class="eco-s">Depuis mon inscription</div></div>
+          <div><div class="eco-n">21.6</div><div class="eco-u">kg CO₂ évités</div></div>
+        </div>
+        <div class="pf-sec">Mon Compte</div>
+        <div class="pf-row" onclick="toast('👤 Modifier : nom, email, téléphone')"><div class="pf-ico">👤</div><div><div class="pf-lbl">Mon profil</div><div class="pf-sub-lbl">Aminata Diallo · 77 123 45 67</div></div><div class="pf-arr">›</div></div>
+        <div class="pf-row" onclick="toast('📍 Adresses : Plateau, Almadies enregistrées')"><div class="pf-ico">📍</div><div><div class="pf-lbl">Mes adresses</div><div class="pf-sub-lbl">Plateau · Almadies</div></div><div class="pf-arr">›</div></div>
+        <div class="pf-row" onclick="toast('💳 Wave et Orange Money configurés')"><div class="pf-ico">💳</div><div><div class="pf-lbl">Paiements</div><div class="pf-sub-lbl">Wave · Orange Money</div></div><div class="pf-arr">›</div></div>
+        <div class="pf-sec">Activité</div>
+        <div class="pf-row" onclick="go('fv')"><div class="pf-ico">❤️</div><div><div class="pf-lbl">Mes favoris</div><div class="pf-sub-lbl">3 restaurants sauvegardés</div></div><div class="pf-arr">›</div></div>
+        <div class="pf-row" onclick="toast('📋 12 commandes passées · Dernière : Chez Mariama')"><div class="pf-ico">📋</div><div><div class="pf-lbl">Historique commandes</div><div class="pf-sub-lbl">12 paniers réservés</div></div><span class="pf-badge">12</span><div class="pf-arr" style="margin-left:6px">›</div></div>
+        <div class="pf-row" onclick="toast('🔔 3 nouvelles alertes — nouveaux paniers disponibles')"><div class="pf-ico">🔔</div><div><div class="pf-lbl">Notifications</div><div class="pf-sub-lbl">Alertes paniers disponibles</div></div><span class="pf-badge">3</span><div class="pf-arr" style="margin-left:6px">›</div></div>
+        <div class="pf-sec">Support</div>
+        <div class="pf-row" onclick="toast('❓ FAQ : questions fréquentes, contact support')"><div class="pf-ico">❓</div><div><div class="pf-lbl">Aide & FAQ</div></div><div class="pf-arr">›</div></div>
+        <div class="pf-row" onclick="toast('⭐ Merci ! Ta note nous aide à améliorer l\'app')"><div class="pf-ico">⭐</div><div><div class="pf-lbl">Évaluer DiokoFood</div></div><div class="pf-arr">›</div></div>
+        <div class="pf-row" onclick="toast('🚪 Déconnexion — À bientôt Aminata !')"><div class="pf-ico">🚪</div><div><div class="pf-lbl" style="color:var(--re)">Déconnexion</div></div><div class="pf-arr">›</div></div>
+        <div style="height:14px"></div>
+      </div>
+      <div class="bnav">
+        <button class="bn" onclick="go('hm')"><span class="ico">🏠</span>Accueil</button>
+        <button class="bn" onclick="go('mp')"><span class="ico">🗺️</span>Carte</button>
+        <button class="cart-wrap" onclick="go('ct')"><div class="cart-orb">🛒</div></button>
+        <button class="bn" onclick="go('fv')" style="position:relative"><span class="ico">❤️</span>Favoris<div class="notif-dot"></div></button>
+        <button class="bn on" onclick="go('pf')"><span class="ico">👤</span>Profil</button>
+      </div>
+    </div>
+
+  </div><!-- phone-screen -->
+</div><!-- phone -->
+
+<!-- RIGHT PANEL -->
+<div class="panel">
+  <div class="pcard">
+    <div class="ptitle">🗺️ Navigation rapide</div>
+    <div class="nav-list">
+      <button class="nsbtn" onclick="go('sp')"><div class="ns-num" style="background:var(--go);color:var(--dk)">1</div><span class="ns-lbl">Onboarding / Splash</span></button>
+      <button class="nsbtn" onclick="go('hm')"><div class="ns-num" style="background:var(--fr);color:#fff">2</div><span class="ns-lbl">Accueil — Paniers</span></button>
+      <button class="nsbtn" onclick="go('mp')"><div class="ns-num" style="background:var(--bl);color:#fff">3</div><span class="ns-lbl">Carte géolocalisée</span></button>
+      <button class="nsbtn" onclick="go('ct')"><div class="ns-num" style="background:var(--or);color:#fff">4</div><span class="ns-lbl">Mon Panier (vide)</span></button>
+      <button class="nsbtn" onclick="go('fv')"><div class="ns-num" style="background:var(--re);color:#fff">5</div><span class="ns-lbl">Mes Favoris</span></button>
+      <button class="nsbtn" onclick="go('dt')"><div class="ns-num" style="background:var(--mi);color:#fff">6</div><span class="ns-lbl">Détail panier</span></button>
+      <button class="nsbtn" onclick="go('cf')"><div class="ns-num" style="background:var(--fr);color:#fff">7</div><span class="ns-lbl">Confirmation + QR</span></button>
+      <button class="nsbtn" onclick="go('pf')"><div class="ns-num" style="background:var(--pu);color:#fff">8</div><span class="ns-lbl">Profil utilisateur</span></button>
+    </div>
+  </div>
+  <div class="tip-box">
+    <div class="tip-t">💡 Éléments cliquables</div>
+    <div class="tip-i">
+      🏠 Cartes paniers → Détail<br>
+      🗺️ Pins carte → Détail / Toast<br>
+      🛒 "Réserver" → Confirmation<br>
+      🏷️ Tags (ingrédients, paiement)<br>
+      🌱 Impact écologique → Stats<br>
+      🎁 Bannière promo → Code copié<br>
+      📦 Catégories → Filtre actif<br>
+      🔔 Notifs & Commandes → Info<br>
+      🚪 Déconnexion → Toast<br>
+      ← Retour depuis le détail
+    </div>
+  </div>
+</div>
+
+</div><!-- scene -->
+<script>
+let cur='sp', hist=['sp'];
+function go(id){
+  if(id===cur)return;
+  const p=document.getElementById(cur), n=document.getElementById(id);
+  p.classList.add('exit');
+  setTimeout(()=>p.classList.remove('active','exit'),300);
+  n.classList.add('active');
+  hist.push(id); cur=id;
+}
+function back(){
+  if(hist.length>1){
+    hist.pop();
+    const t=hist[hist.length-1];
+    const c=document.getElementById(cur);
+    c.style.transition='opacity .28s, transform .28s';
+    c.style.transform='translateX(28px)'; c.style.opacity='0';
+    setTimeout(()=>{c.classList.remove('active');c.style.transform='';c.style.opacity='';},280);
+    document.getElementById(t).classList.add('active'); cur=t;
+  }
+}
+let tt;
+function toast(msg){
+  document.querySelectorAll('.toast').forEach(t=>t.remove()); clearTimeout(tt);
+  const t=document.createElement('div'); t.className='toast'; t.textContent=msg;
+  document.getElementById('phone').appendChild(t);
+  tt=setTimeout(()=>{t.style.animation='tOut .3s ease forwards';setTimeout(()=>t.remove(),300);},2200);
+}
+function selCat(el,name){
+  document.querySelectorAll('#catgrid .catitem').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel'); toast('🔍 Catégorie : '+name);
+}
+</script>
+</body>
+</html>
